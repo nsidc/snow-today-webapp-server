@@ -57,6 +57,9 @@ from snow_today_webapp_ingest.types_.variables import (
     SatelliteVariablesIndex,
     SweVariablesIndex,
 )
+from snow_today_webapp_ingest.types_.historic_dates import (
+    HistoricDates
+)
 
 P = ParamSpec("P")
 FromPath = TypeVar("FromPath", Path, dict[str, Path], contravariant=True)
@@ -133,6 +136,7 @@ OutputDataClassName = Literal[
     "subRegionsIndex",
     "subRegionCollectionsIndex",
     "subRegionsHierarchy",
+    "historicDates",
     "swePointsJson",
     "plotsJson",
     "regionShapes",
@@ -236,6 +240,21 @@ OUTPUT_DATA_CLASSES: Final[dict[OutputDataClassName, OutputDataClass]] = {
                 validate_and_copy_json_matching_pattern,
                 model=SubRegionsHierarchy,
                 pattern=re.compile(r'^\d+_hierarchy.json$'),
+            ),
+            from_path=INCOMING_REGIONS_DIR,
+            to_relative_path=OUTPUT_REGIONS_SUBDIR,
+        ),
+    ),
+    "historicDates": OutputDataClass(
+        description=(
+            "Ingest metadata: list of dates with historical cogs for a super-region"
+        ),
+        data_source="snow-surface-properties",
+        ingest_task=_IngestTask(
+            ingest_func=partial(
+                validate_and_copy_json_matching_pattern,
+                model=HistoricDates,
+                pattern=re.compile(r'^\d+_cogdates.json$'),
             ),
             from_path=INCOMING_REGIONS_DIR,
             to_relative_path=OUTPUT_REGIONS_SUBDIR,

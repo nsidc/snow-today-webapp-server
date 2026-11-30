@@ -106,6 +106,7 @@ class SuperRegion(SubRegion):
     variables: dict[VariableIdentifier, SuperRegionVariable] = Field(
         description="The variables available for this region",
     )
+    historic_dates_path: Path
 
 
 class SuperRegionsIndex(RootModel):
