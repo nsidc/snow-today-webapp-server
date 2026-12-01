@@ -15,6 +15,11 @@ services:
     <<: *common
     volumes:
       - "${STORAGE_DIR:?STORAGE_DIR must be set}/live:/usr/share/nginx/html:ro"
+      - "${STORAGE_DIR:?STORAGE_DIR must be set}/historic:/usr/share/nginx/html/historic:ro"
+    command: >
+      sh -c "ln -sfn /mnt/data/live/* /usr/share/nginx/html/ &&
+             ln -sfn /mnt/data/historic /usr/share/nginx/html/historic &&
+             exec nginx -g 'daemon off;'"
     ports:
       - "80:80"
       - "443:443"
