@@ -100,8 +100,9 @@ def generate_ssp_legends(
                 # day-by-day. For example, "snow cover days" variable has a colormap
                 # that changes each day, and differs for each region.
                 # TODO: This naming is very confusing. Fix it.
-                # colormap_value_range is the one that can change day-by-day, data_value_range
-                # is the true data boundary range that should never change.
+                # colormap_value_range is the one that can change day-by-day, 
+                # data_value_range is the true data boundary range that should never
+                # change.
                 # colormap_value_range=tuple(region_variable_params["dataValueRange"]),
                 colormap_value_range=tuple(data_value_range),
                 data_value_range=tuple(variable_params["valueRange"]),
