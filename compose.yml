@@ -15,7 +15,7 @@ services:
     <<: *common
     volumes:
       - "${STORAGE_DIR:?STORAGE_DIR must be set}/live:/usr/share/nginx/html:ro"
-      - "${STORAGE_DIR:?STORAGE_DIR must be set}/historic:/usr/share/nginx/html/historic:rw"
+      - "${STORAGE_DIR:?STORAGE_DIR must be set}/historic:/usr/share/nginx/html/historic:ro"
     ports:
       - "80:80"
       - "443:443"
@@ -28,7 +28,6 @@ services:
     volumes:
       - "${STORAGE_DIR:?STORAGE_DIR must be set}:/storage:rw"
       - "${STORAGE_DIR:?STORAGE_DIR must be set}/incoming:/storage/incoming:ro"
-      - "${STORAGE_DIR:?STORAGE_DIR must be set}/historic:/usr/share/nginx/html/historic:rw"
     environment:
       # Timezone is critical because the ingest code cares about the date for
       # generating dynamic legends
