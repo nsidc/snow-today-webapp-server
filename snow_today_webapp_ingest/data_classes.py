@@ -44,9 +44,7 @@ from snow_today_webapp_ingest.ingest.validate_and_copy_json import (
 )
 from snow_today_webapp_ingest.types_.colormaps import ColormapsIndex
 from snow_today_webapp_ingest.types_.data_sources import DataSource
-from snow_today_webapp_ingest.types_.historic_dates import (
-    HistoricDates
-)
+from snow_today_webapp_ingest.types_.historic_dates import HistoricDates
 from snow_today_webapp_ingest.types_.plot import PlotPayload
 from snow_today_webapp_ingest.types_.regions import (
     SubRegionCollectionsIndex,

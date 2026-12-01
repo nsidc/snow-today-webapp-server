@@ -68,7 +68,7 @@ class SatelliteVariable(BaseModel):
     historic_data_value_range: tuple[int, int] | None = Field(
         default=None,
         description="The range of values used for historical comparison, this "
-                    "may differ from the daily value range"
+        "may differ from the daily value range",
     )
 
 

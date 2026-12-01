@@ -42,11 +42,7 @@ def generate_swe_legends(
         logger.info(f"Legend generated: {output_fp.name}")
 
 
-def generate_ssp_legends(
-    from_path: Path,
-    to_path: Path,
-    historic: bool = True
-):
+def generate_ssp_legends(from_path: Path, to_path: Path, historic: bool = True):
     """Generate legends based on variable and super-region metadata."""
     # TODO: TYPES!!! We should use Pydantic to define types and generate JSON schemas
     #       from them.
@@ -89,7 +85,7 @@ def generate_ssp_legends(
 
             data_value_range = (
                 tuple(variable_params["historicDataValueRange"])
-                if historic 
+                if historic
                 else tuple(region_variable_params["dataValueRange"])
             )
 
@@ -100,7 +96,7 @@ def generate_ssp_legends(
                 # day-by-day. For example, "snow cover days" variable has a colormap
                 # that changes each day, and differs for each region.
                 # TODO: This naming is very confusing. Fix it.
-                # colormap_value_range is the one that can change day-by-day, 
+                # colormap_value_range is the one that can change day-by-day,
                 # data_value_range is the true data boundary range that should never
                 # change.
                 # colormap_value_range=tuple(region_variable_params["dataValueRange"]),
