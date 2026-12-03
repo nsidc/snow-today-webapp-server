@@ -1,6 +1,7 @@
 # Unreleased
 
 * Added support for historic COG files to be accessed for an interactive map
+* Added support for ingesting historic plot data
 
 # v0.23.0 (2026-09-24)
 
