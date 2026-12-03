@@ -1,8 +1,9 @@
 import datetime as dt
+import re
 from typing import Annotated
 
 from annotated_types import Ge, Le, MaxLen, MinLen
-from pydantic import Field
+from pydantic import ConfigDict, Field, TypeAdapter, model_validator
 
 from snow_today_webapp_ingest.types_.base import BaseModel
 from snow_today_webapp_ingest.types_.json import JsonMetadataAndData
@@ -36,11 +37,25 @@ class PlotMetadata(BaseModel):
     )
 
 
+YYYY_KEY_RE = re.compile(r"^[0-9]{4}$")
+_ppc_adapter = TypeAdapter(PlotPointColumn)
+
+
 class PlotData(BaseModel):
     """A mapping of column headers to arrays of column values.
 
     It's expected that each array will be the same length.
     """
+
+    model_config = ConfigDict(
+        extra="allow",
+        json_schema_extra={
+            "patternProperties": {
+                "^[0-9]{4}$": _ppc_adapter.json_schema(),
+            },
+            "additionalProperties": False,
+        },
+    )
 
     day_of_water_year: PlotDoyColumn = Field(
         description="The day of water year for this row, starting with 1",
@@ -72,6 +87,18 @@ class PlotData(BaseModel):
     prc75: PlotPointColumn = Field(
         description="Historical 75th percentile for each day of the water year",
     )
+
+    @model_validator(mode="after")
+    def _validate_year_entries(self) -> "PlotData":
+        if self.model_extra:
+            for key, value in self.model_extra.items():
+                if not YYYY_KEY_RE.match(key):
+                    raise ValueError(
+                        f"Unexpected extra field '{key}': Only 4-digit year"
+                        "keys are allowed as extras"
+                    )
+                self.model_extra[key] = _ppc_adapter.validate_python(value)
+        return self
 
 
 # TODO: Better suffix than Payload... Data isn't appropriate, because metadata also
