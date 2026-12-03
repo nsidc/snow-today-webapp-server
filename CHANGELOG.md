@@ -1,3 +1,7 @@
+# Unreleased
+
+* Added support for historic COG files to be accessed for an interactive map
+
 # v0.23.0 (2026-09-24)
 
 * Added support for a "percent of maximum SWE" in the swe.json file
